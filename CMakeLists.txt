@@ -1,17 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 project(PlutoSDR C CXX)
 
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_BUILD_TYPE Debug)
 
 # Ищем библиотеку SoapySDR
 find_package(SoapySDR REQUIRED)
 
-set(MAIN_SOURCE_FILES
-    src/main.cpp
-)
+# Добавляем исполняемые файлы передатчика и приёмника
+add_executable(tx src/tx.cpp)
+target_link_libraries(tx ${SoapySDR_LIBRARIES})
 
-# Добавляем исполняемый файл
-add_executable(main ${MAIN_SOURCE_FILES})
-
-# Линкуем библиотеки к исполняемому файлу
-target_link_libraries(main ${SoapySDR_LIBRARIES})
+add_executable(rx src/rx.cpp)
+target_link_libraries(rx ${SoapySDR_LIBRARIES})
